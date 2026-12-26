@@ -3,10 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Sale extends Model
 {
-    protected $fillable = ['customer_id', 'total'];
+    protected $fillable = ['uuid', 'customer_id', 'total'];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Sale $sale): void {
+            if (empty($sale->uuid)) {
+                $sale->uuid = (string) Str::uuid();
+            }
+        });
+    }
 
     public function customer()
     {
