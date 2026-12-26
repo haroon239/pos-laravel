@@ -21,6 +21,8 @@
                     <a href="{{ url('/products') }}" class="{{ request()->is('products') ? 'text-indigo-600 font-semibold' : 'hover:text-indigo-600' }}">Products</a>
                     <a href="{{ url('/customers') }}" class="{{ request()->is('customers') ? 'text-indigo-600 font-semibold' : 'hover:text-indigo-600' }}">Customers</a>
                     <a href="{{ url('/sales') }}" class="{{ request()->is('sales') ? 'text-indigo-600 font-semibold' : 'hover:text-indigo-600' }}">Sales</a>
+                    <span class="h-5 w-px bg-gray-200"></span>
+                    <livewire:sync-status />
                 </nav>
             </div>
         </header>
